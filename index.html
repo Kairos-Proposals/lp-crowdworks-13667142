@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kairos 提案 | 建設会社コーポレートサイト リニューアル</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;700;900&family=Teko:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#1A1F26;
+    --steel:#2B3A4A;
+    --blueprint:#3F6B91;
+    --concrete:#E9E5DA;
+    --paper:#F7F5EF;
+    --safety:#F2B134;
+    --white:#FFFFFF;
+  }
+
+  *{margin:0;padding:0;box-sizing:border-box;}
+
+  html{scroll-behavior:smooth;}
+
+  body{
+    font-family:'Noto Sans JP', sans-serif;
+    color:var(--ink);
+    background:var(--paper);
+    line-height:1.8;
+    overflow-x:hidden;
+  }
+
+  h1,h2,h3,h4{
+    font-family:'Oswald','Noto Sans JP',sans-serif;
+    letter-spacing:0.02em;
+  }
+
+  .num{
+    font-family:'Teko', sans-serif;
+  }
+
+  a{color:inherit;text-decoration:none;}
+
+  .container{
+    max-width:1120px;
+    margin:0 auto;
+    padding:0 24px;
+  }
+
+  /* ============ HERO ============ */
+  .hero{
+    position:relative;
+    min-height:100vh;
+    background:
+      linear-gradient(180deg, rgba(26,31,38,0.92) 0%, rgba(26,31,38,0.97) 100%),
+      repeating-linear-gradient(0deg, transparent 0 39px, rgba(63,107,145,0.35) 39px 40px),
+      repeating-linear-gradient(90deg, transparent 0 39px, rgba(63,107,145,0.35) 39px 40px),
+      var(--ink);
+    color:var(--concrete);
+    display:flex;
+    align-items:center;
+    padding:120px 0 80px;
+  }
+
+  .hero::before{
+    content:"";
+    position:absolute;
+    top:0;left:0;right:0;bottom:0;
+    background:
+      radial-gradient(circle at 85% 15%, rgba(242,177,52,0.10), transparent 45%),
+      radial-gradient(circle at 10% 85%, rgba(63,107,145,0.25), transparent 50%);
+    pointer-events:none;
+  }
+
+  .hero-tag{
+    display:inline-flex;
+    align-items:center;
+    gap:10px;
+    font-size:12px;
+    letter-spacing:0.25em;
+    text-transform:uppercase;
+    color:var(--safety);
+    border:1px solid rgba(242,177,52,0.5);
+    padding:8px 16px;
+    margin-bottom:32px;
+    position:relative;
+    z-index:2;
+  }
+  .hero-tag::before{
+    content:"";
+    width:8px;height:8px;
+    background:var(--safety);
+    display:inline-block;
+  }
+
+  .hero h1{
+    font-size:clamp(34px, 6vw, 68px);
+    font-weight:700;
+    line-height:1.3;
+    margin-bottom:28px;
+    position:relative;
+    z-index:2;
+  }
+  .hero h1 span{
+    color:var(--safety);
+  }
+
+  .hero p.lead{
+    font-size:clamp(15px,2vw,18px);
+    max-width:560px;
+    color:#C9D2DA;
+    margin-bottom:48px;
+    position:relative;
+    z-index:2;
+  }
+
+  .hero-meta{
+    display:flex;
+    gap:40px;
+    flex-wrap:wrap;
+    position:relative;
+    z-index:2;
+    border-top:1px solid rgba(201,210,218,0.2);
+    padding-top:28px;
+  }
+  .hero-meta div{font-size:12px; letter-spacing:0.1em; color:#8FA3B3;}
+  .hero-meta strong{
+    display:block;
+    font-family:'Oswald',sans-serif;
+    font-size:16px;
+    color:var(--white);
+    margin-top:4px;
+    letter-spacing:0.02em;
+  }
+
+  /* worker poster silhouettes */
+  .poster-row{
+    position:absolute;
+    right:5%;
+    bottom:0;
+    display:flex;
+    align-items:flex-end;
+    gap:6px;
+    z-index:1;
+    opacity:0.9;
+  }
+  .figure{
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+  }
+  .figure .head{
+    width:22px;height:22px;border-radius:50%;
+    margin-bottom:-2px;
+  }
+  .figure .body{
+    clip-path: polygon(22% 0%, 78% 0%, 100% 100%, 0% 100%);
+  }
+  .f1 .head{background:#4A6B8A;} .f1 .body{width:44px;height:130px;background:linear-gradient(180deg,#4A6B8A,#2B3A4A);}
+  .f2 .head{background:#F2B134;} .f2 .body{width:50px;height:170px;background:linear-gradient(180deg,#F2B134,#B9842A);}
+  .f3 .head{background:#C9D2DA;} .f3 .body{width:54px;height:200px;background:linear-gradient(180deg,#C9D2DA,#5E6E7C);}
+  .f4 .head{background:#4A6B8A;} .f4 .body{width:46px;height:150px;background:linear-gradient(180deg,#4A6B8A,#2B3A4A);}
+  .f5 .head{background:#E9E5DA;} .f5 .body{width:40px;height:120px;background:linear-gradient(180deg,#E9E5DA,#8A8578);}
+
+  @media (max-width:860px){
+    .poster-row{display:none;}
+  }
+
+  /* ============ SECTION GENERIC ============ */
+  section{
+    padding:100px 0;
+    position:relative;
+  }
+
+  .eyebrow{
+    font-family:'Teko',sans-serif;
+    font-size:22px;
+    letter-spacing:0.15em;
+    color:var(--blueprint);
+    text-transform:uppercase;
+    margin-bottom:12px;
+    display:flex;
+    align-items:center;
+    gap:14px;
+  }
+  .eyebrow::before{
+    content:"";
+    width:36px;height:2px;
+    background:var(--safety);
+    display:inline-block;
+  }
+
+  .sec-title{
+    font-size:clamp(26px,4vw,40px);
+    font-weight:600;
+    margin-bottom:40px;
+    color:var(--ink);
+  }
+
+  /* ============ UNDERSTANDING ============ */
+  .understand{
+    background:var(--white);
+    border-top:1px solid #DDD6C7;
+    border-bottom:1px solid #DDD6C7;
+  }
+
+  .understand-grid{
+    display:grid;
+    grid-template-columns: 1.1fr 1fr;
+    gap:60px;
+    align-items:start;
+  }
+
+  .understand-quote{
+    font-family:'Oswald',sans-serif;
+    font-size:clamp(20px,2.6vw,28px);
+    line-height:1.6;
+    color:var(--steel);
+    border-left:4px solid var(--safety);
+    padding-left:24px;
+  }
+
+  .understand-points{
+    display:flex;
+    flex-direction:column;
+    gap:20px;
+  }
+  .understand-points .point{
+    background:var(--paper);
+    border:1px solid #DED7C6;
+    padding:20px 22px;
+    position:relative;
+  }
+  .understand-points .point::before{
+    content:attr(data-n);
+    position:absolute;
+    top:-12px; left:18px;
+    background:var(--steel);
+    color:var(--white);
+    font-family:'Teko',sans-serif;
+    font-size:18px;
+    padding:2px 10px;
+    letter-spacing:0.05em;
+  }
+  .understand-points .point p{font-size:14px; color:#3A3F44;}
+
+  @media (max-width:860px){
+    .understand-grid{grid-template-columns:1fr;}
+  }
+
+  /* ============ VALUE CARDS ============ */
+  .value{
+    background:
+      linear-gradient(180deg, var(--ink) 0%, #141920 100%);
+    color:var(--concrete);
+  }
+  .value .sec-title{color:var(--white);}
+  .value .eyebrow{color:var(--safety);}
+  .value .eyebrow::before{background:var(--blueprint);}
+
+  .card-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:24px;
+  }
+
+  .card{
+    background:rgba(255,255,255,0.03);
+    border:1px solid rgba(201,210,218,0.18);
+    padding:32px 26px;
+    position:relative;
+    overflow:hidden;
+    transition:transform .25s ease, border-color .25s ease;
+  }
+  .card:hover{
+    transform:translateY(-6px);
+    border-color:var(--safety);
+  }
+  .card .cn{
+    font-family:'Teko',sans-serif;
+    font-size:52px;
+    color:rgba(242,177,52,0.35);
+    line-height:1;
+    margin-bottom:10px;
+  }
+  .card h3{
+    font-size:18px;
+    margin-bottom:14px;
+    color:var(--white);
+    font-weight:600;
+  }
+  .card p{font-size:13.5px; color:#AEBAC4;}
+
+  .card.wide{grid-column:span 2;}
+
+  @media (max-width:860px){
+    .card-grid{grid-template-columns:1fr;}
+    .card.wide{grid-column:span 1;}
+  }
+
+  /* ============ SCHEDULE ============ */
+  .schedule{
+    background:var(--concrete);
+  }
+
+  .timeline{
+    display:grid;
+    grid-template-columns:repeat(5,1fr);
+    gap:0;
+    margin-top:50px;
+    position:relative;
+  }
+  .timeline::before{
+    content:"";
+    position:absolute;
+    top:28px;left:0;right:0;
+    height:2px;
+    background:repeating-linear-gradient(90deg, var(--steel) 0 10px, transparent 10px 18px);
+    z-index:0;
+  }
+  .tl-item{
+    position:relative;
+    z-index:1;
+    padding:0 14px;
+    text-align:left;
+  }
+  .tl-dot{
+    width:14px;height:14px;
+    background:var(--white);
+    border:3px solid var(--blueprint);
+    border-radius:50%;
+    margin-bottom:22px;
+  }
+  .tl-item.now .tl-dot{border-color:var(--safety); background:var(--safety);}
+  .tl-item .tl-date{
+    font-family:'Teko',sans-serif;
+    font-size:22px;
+    color:var(--steel);
+    letter-spacing:0.05em;
+  }
+  .tl-item h4{
+    font-size:15px;
+    margin:8px 0 8px;
+    color:var(--ink);
+  }
+  .tl-item p{font-size:12.5px; color:#4E5560;}
+
+  @media (max-width:860px){
+    .timeline{grid-template-columns:1fr; gap:36px;}
+    .timeline::before{display:none;}
+  }
+
+  /* ============ CLOSING ============ */
+  .closing{
+    background:var(--steel);
+    color:var(--white);
+    text-align:center;
+    padding:120px 24px;
+    position:relative;
+    overflow:hidden;
+  }
+  .closing::before{
+    content:"";
+    position:absolute;
+    inset:0;
+    background:
+      repeating-linear-gradient(45deg, rgba(242,177,52,0.05) 0 2px, transparent 2px 24px);
+  }
+  .closing h2{
+    font-size:clamp(26px,4vw,42px);
+    margin-bottom:24px;
+    position:relative;
+    font-weight:600;
+  }
+  .closing p{
+    max-width:560px;
+    margin:0 auto 40px;
+    color:#D4DBE1;
+    font-size:14.5px;
+    position:relative;
+  }
+  .cta-btn{
+    display:inline-block;
+    background:var(--safety);
+    color:var(--ink);
+    font-family:'Oswald',sans-serif;
+    font-weight:600;
+    letter-spacing:0.05em;
+    padding:18px 48px;
+    font-size:15px;
+    position:relative;
+    transition:transform .2s ease, box-shadow .2s ease;
+    border:2px solid var(--safety);
+  }
+  .cta-btn:hover{
+    transform:translateY(-3px);
+    box-shadow:0 10px 24px rgba(242,177,52,0.3);
+  }
+
+  .footer-mini{
+    margin-top:60px;
+    font-size:12px;
+    color:#9FAAB3;
+    position:relative;
+    letter-spacing:0.08em;
+  }
+
+  /* section divider label */
+  .blueprint-mark{
+    position:absolute;
+    top:24px; right:24px;
+    font-family:'Teko',sans-serif;
+    font-size:13px;
+    letter-spacing:0.2em;
+    color:rgba(63,107,145,0.5);
+  }
+</style>
+</head>
+<body>
+
+<!-- ============ HERO ============ -->
+<section class="hero">
+  <div class="container">
+    <div class="hero-tag">Kairos Proposal / 建設会社 HP制作</div>
+    <h1>現場で積み上げた信頼を、<br>そのまま<span>企業の顔</span>にする。</h1>
+    <p class="lead">
+      貴社が丁寧に作り込んだ要件定義・サイトマップ・ワイヤーフレームを拝見し、
+      Kairosとして「プロの目」で応答するご提案です。
+      BtoBの信頼感と、採用サイトのような熱量。その両立を、設計図から仕上げまで。
+    </p>
+    <div class="hero-meta">
+      <div>対象<strong>コーポレートサイト全面リニューアル</strong></div>
+      <div>規模<strong>約20ページ / WordPress</strong></div>
+      <div>公開目標<strong>2027.06.01（前倒し歓迎）</strong></div>
+    </div>
+  </div>
+  <div class="poster-row">
+    <div class="figure f1"><div class="head"></div><div class="body"></div></div>
+    <div class="figure f2"><div class="head"></div><div class="body"></div></div>
+    <div class="figure f3"><div class="head"></div><div class="body"></div></div>
+    <div class="figure f4"><div class="head"></div><div class="body"></div></div>
+    <div class="figure f5"><div class="head"></div><div class="body"></div></div>
+  </div>
+</section>
+
+<!-- ============ UNDERSTANDING ============ -->
+<section class="understand">
+  <div class="container">
+    <div class="blueprint-mark">FIG. 01 — UNDERSTANDING</div>
+    <p class="eyebrow">Understanding</p>
+    <h2 class="sec-title">この案件、こう読み解きました。</h2>
+
+    <div class="understand-grid">
+      <p class="understand-quote">
+        「営業のための現実的なサイト」と「採用候補者の心を動かすビジュアル」。
+        相反しがちな2つの要求を、1枚のポスターのようなトップページに重ねたい。
+        ―― これは単なるリニューアルではなく、<br>会社の“見え方”そのものの再定義だと捉えています。
+      </p>
+
+      <div class="understand-points">
+        <div class="point" data-n="01">
+          <p>ディレクターとして要件定義・サイトマップ・ワイヤーフレームまで作り込まれている状況は、通常の制作案件より一歩進んだスタート地点。だからこそ私たちは「言われた通りに作る」のではなく、プロの視点で率直に意見を返す伴走者でありたいと考えています。</p>
+        </div>
+        <div class="point" data-n="02">
+          <p>社員一人ひとりを切り抜いて組む「ポスターのようなトップ」は、BtoB向けの機能性と、採用向けの情緒性を同時に満たす非常に有効な手法です。参考サイトの温度感を分析し、建設業らしい骨太さを保ったまま再現します。</p>
+        </div>
+        <div class="point" data-n="03">
+          <p>施工実績・お知らせ・コラムの自走更新、26→20ページへの再編、既存WordPressからの切替まで、公開後も現場が困らない設計を前提に構築します。</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ VALUE ============ -->
+<section class="value">
+  <div class="container">
+    <div class="blueprint-mark">FIG. 02 — VALUE</div>
+    <p class="eyebrow">What We Bring</p>
+    <h2 class="sec-title">Kairosが提供できる価値</h2>
+
+    <div class="card-grid">
+      <div class="card">
+        <div class="cn">01</div>
+        <h3>要件定義フェーズからの伴走提案</h3>
+        <p>現段階のたたき台に対し、「それは要らない」も含めて理由付きで意見します。構成の過不足・SEO構造・導線を、作る前に一緒に詰めます。</p>
+      </div>
+      <div class="card">
+        <div class="cn">02</div>
+        <h3>“営業用×採用用”を両立するデザイン</h3>
+        <p>建設・製造業のコーポレートサイト実績をもとに、信頼感のあるBtoB設計と、候補者の心を動かすビジュアル表現を一つのトーンでまとめます。</p>
+      </div>
+      <div class="card">
+        <div class="cn">03</div>
+        <h3>社員ポスターの切り抜き・合成</h3>
+        <p>一人ずつ撮影した写真を精密に切り抜き、トップページの“顔”として合成。鹿児島での撮影が必要な場合も対応可否を含めご相談可能です。</p>
+      </div>
+      <div class="card wide">
+        <div class="cn">04</div>
+        <h3>WordPress構築・切替・SEO設計</h3>
+        <p>施工実績・お知らせ・コラムを貴社で無理なく更新できるWordPress設計、公開後の検索評価を落とさない移行計画（URL設計・301転送）、内部SEOの基礎実装までワンストップで対応します。</p>
+      </div>
+      <div class="card">
+        <div class="cn">05</div>
+        <h3>公開後の保守体制</h3>
+        <p>公開して終わりにしません。更新サポート・セキュリティ対応・軽微な修正まで、月額プランは別途お見積もりのうえご提案します。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SCHEDULE ============ -->
+<section class="schedule">
+  <div class="container">
+    <div class="blueprint-mark">FIG. 03 — SCHEDULE</div>
+    <p class="eyebrow">Process</p>
+    <h2 class="sec-title">進め方・スケジュールイメージ</h2>
+    <p style="max-width:620px;color:#4E5560;font-size:14.5px;margin-bottom:10px;">
+      2027年6月1日公開を前提に、前倒し可能な設計で進行します。まずは要件定義のすり合わせから。
+    </p>
+
+    <div class="timeline">
+      <div class="tl-item now">
+        <div class="tl-dot"></div>
+        <div class="tl-date">Step 1</div>
+        <h4>要件定義の相談</h4>
+        <p>既存のたたき台をレビューし、サイトマップ・ワイヤーフレームを確定</p>
+      </div>
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-date">3月</div>
+        <h4>デザイン制作</h4>
+        <p>トップ（社員ポスター含む）〜下層ページのデザインをPC/SP両方で</p>
+      </div>
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-date">4〜5月</div>
+        <h4>構築・実装</h4>
+        <p>WordPress構築、フォーム2種、SEO実装、既存サイトからの切替準備</p>
+      </div>
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-date">5月末</div>
+        <h4>検証・最終調整</h4>
+        <p>表示確認、転送設定、入稿データの最終反映</p>
+      </div>
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-date">6/1</div>
+        <h4>公開 / 保守開始</h4>
+        <p>公開作業完了後、保守プランに移行</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CLOSING ============ -->
+<section class="closing">
+  <div class="container">
+    <h2>まずは、要件定義のたたき台から<br>拝見させてください。</h2>
+    <p>
+      応募要項に沿って、体制・実績・お見積り目安・保守プラン・鹿児島撮影の対応可否・
+      要件定義で大事にしていることを、ご返信にてお伝えします。
+      どうぞお気軽にお声がけください。
+    </p>
+    <a href="#" class="cta-btn">Kairosに問い合わせる</a>
+    <div class="footer-mini">KAIROS — Web制作・システム開発チーム</div>
+  </div>
+</section>
+
+</body>
+</html>
